@@ -26,6 +26,13 @@ export default defineConfig({
 					{ text: "Theming", link: "/theming" },
 				],
 			},
+			{
+				text: "Other",
+				items: [
+					{ text: "Showcase", link: "/showcase" },
+					{ text: "= ㅇㅅㅇ =", link: "/support" },
+				],
+			},
 		],
 
 		socialLinks: [
