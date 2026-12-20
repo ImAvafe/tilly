@@ -11,7 +11,7 @@ end
 
 const function toUDim2FromVector2(offset: Vector2 | number)
 	if typeof(offset) == "number" then
-		return toUDim2(offset)
+		return UDim2.fromOffset(offset, offset)
 	end
 	return UDim2.fromOffset(offset.X, offset.Y)
 end
@@ -64,11 +64,7 @@ const CONVERSIONS: { [string]: (any) -> any } = {
 
 const function convertValue(property: string, value: any): any
 	const convert = CONVERSIONS[property]
-	if convert then
-		return convert(value)
-	else
-		return value
-	end
+	return if convert then convert(value) else value
 end
 
 return convertValue
